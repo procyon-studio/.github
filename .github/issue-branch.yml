@@ -1,0 +1,40 @@
+# Organization-wide Create Issue Branch configuration
+# Docs: https://github.com/robvanderleek/create-issue-branch
+
+# Mode: chatops = create branch via /cib comment, auto = create on issue assignment
+mode: chatops
+
+# Branch naming pattern
+# Available placeholders: ${issue.number}, ${issue.title}, ${repository.name}
+branchName: 'feature/${issue.number}-${issue.title}'
+
+# Naming patterns by issue type (uses Issue Type project field or labels)
+branches:
+  - label: Bug
+    prefix: bugfix/
+    name: '${issue.number}-${issue.title}'
+  - label: Enhancement
+    prefix: enhance/
+    name: '${issue.number}-${issue.title}'
+  - label: Feature
+    prefix: feature/
+    name: '${issue.number}-${issue.title}'
+  - label: Documentation
+    prefix: docs/
+    name: '${issue.number}-${issue.title}'
+  - label: '*'
+    prefix: feature/
+    name: '${issue.number}-${issue.title}'
+
+# Automatically open a draft PR when branch is created
+openDraftPR: true
+
+# Automatically link PR to issue
+experimental:
+  branchNameToIssue: true
+
+# Close issue when PR is merged
+autoCloseIssue: true
+
+# Comment on issue when branch is created
+silent: false
